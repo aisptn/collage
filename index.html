@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+
+    <title>collage</title>
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://aisptn.github.io/theme.css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="empty">
+    <header>
+        <nav>
+            <h1>collage</h1>
+            <fieldset>
+                <fieldset>
+                    <fieldset>
+                        <legend>images</legend>
+                        <button id="clear" hidden>clea<u>r</u></button>
+                        <button id="open" class="outline"><u>o</u>pen</button>
+                        <button id="save" hidden><u>s</u>ave</button>
+                    </fieldset>
+                    <fieldset data-state="empty">
+                        <legend>format</legend>
+                        <label for="jpeg">
+                            <u>j</u>peg
+                            <input type="radio" name="format" id="jpeg" value="image/jpeg" checked>
+                        </label>
+                        <label for="png">
+                            <u>p</u>ng
+                            <input type="radio" name="format" id="png" value="image/png">
+                        </label>
+                        <label for="webp">
+                            <u>w</u>ebp
+                            <input type="radio" name="format" id="webp" value="image/webp">
+                        </label>
+                    </fieldset>
+                </fieldset>
+
+                <fieldset data-state="empty">
+                    <fieldset>
+                        <fieldset>
+                            <legend>resolution (px)</legend>
+                            <div class="res-inputs">
+                                <input type="number" id="res-width" min="100" max="8192" step="10" value="1080" aria-label="Width in pixels">
+                                <span>×</span>
+                                <input type="number" id="res-height" min="100" max="8192" step="10" value="1080" aria-label="Height in pixels">
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>image aspect</legend>
+                            <label for="tile-match">
+                                match
+                                <input type="radio" name="tile-aspect" id="tile-match" value="match" checked>
+                            </label>
+                            <label for="tile-original">
+                                original
+                                <input type="radio" name="tile-aspect" id="tile-original" value="original">
+                            </label>
+                            <label for="tile-custom">
+                                custom
+                                <input type="radio" name="tile-aspect" id="tile-custom" value="custom">
+                            </label>
+                            <div class="ratio-inputs">
+                                <input type="number" id="tile-ratio-w" min="1" max="100" step="1" value="1" aria-label="Image aspect width">
+                                <span>:</span>
+                                <input type="number" id="tile-ratio-h" min="1" max="100" step="1" value="1" aria-label="Image aspect height">
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>image fill mode</legend>
+                            <label for="fill-fit">
+                                fit
+                                <input type="radio" name="fill-mode" id="fill-fit" value="fit">
+                            </label>
+                            <label for="fill-fill">
+                                fill
+                                <input type="radio" name="fill-mode" id="fill-fill" value="fill" checked>
+                            </label>
+                        </fieldset>
+                    </fieldset>
+
+                    <fieldset>
+                        <fieldset>
+                            <legend>border (px)</legend>
+                            <div class="res-inputs">
+                                <input type="number" id="border-size" min="0" max="108" step="1" value="16" aria-label="Border thickness">
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>color</legend>
+                            <input type="color" id="border-color" class="outline" value="#ffffff" aria-label="Border color">
+                        </fieldset>
+                    </fieldset>
+                </fieldset>
+            </fieldset>
+        </nav>
+    </header>
+
+    <p>or drag and drop images here to get started</p>
+
+    <main hidden>
+        <div id="canvas-wrap">
+            <canvas id="preview"></canvas>
+        </div>
+    </main>
+
+    <input type="file" id="file-input" accept="image/*" multiple hidden>
+    <script src="script.js"></script>
+</body>
+</html>

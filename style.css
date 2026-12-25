@@ -1,0 +1,289 @@
+:root {
+    height: 100%;
+}
+
+* {
+    &,
+    &::before,
+    &::after {
+        user-select: none;
+    }
+}
+
+label {
+    &:has([type='checkbox']),
+    &:has([type='radio']) {
+        text-align: center;
+    }
+}
+
+[type='color'] {
+    &::-webkit-color-swatch-wrapper {
+        padding: 0;
+    }
+    &::-webkit-color-swatch {
+        border: none;
+    }
+    &::-moz-color-swatch {
+        border: none;
+    }
+}
+
+[type='range'] {
+    appearance: none;
+    cursor: ew-resize;
+    background: linear-gradient(CanvasText, CanvasText) no-repeat center / 100% 1px;
+
+    &::-webkit-slider-thumb {
+        appearance: none;
+        background: Canvas;
+        border: 1px solid;
+        border-radius: 0;
+        height: 1em;
+        width: 1em;
+    }
+
+    &::-moz-range-thumb {
+        appearance: none;
+        background: Canvas;
+        border: 1px solid;
+        border-radius: 0;
+        height: 1em;
+        width: 1em;
+    }
+
+    &::-webkit-slider-thumb:hover {
+        @media (hover: hover) {
+            filter: invert(calc(1 / 3));
+        }
+    }
+
+    &::-moz-range-thumb:hover {
+        @media (hover: hover) {
+            filter: invert(calc(1 / 3));
+        }
+    }
+
+    &:active::-webkit-slider-thumb {
+        filter: invert(calc(2 / 3));
+    }
+
+    &:active::-moz-range-thumb {
+        filter: invert(calc(2 / 3));
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+
+    &[data-busy='true'] {
+        cursor: wait;
+
+        * {
+            pointer-events: none;
+        }
+    }
+
+    fieldset {
+        border: 1px solid CanvasText;
+
+        legend {
+            margin: 0 0.5em;
+            padding: 0.25em;
+        }
+    }
+
+    &[data-state='empty'] {
+        align-items: center;
+        gap: 2em;
+        justify-content: center;
+
+        header {
+            nav {
+                display: flex;
+                flex-direction: column;
+                gap: 1em;
+
+                fieldset {
+                    gap: 0.5em;
+                    border: none;
+                    display: flex;
+                    flex-direction: column;
+
+                    legend {
+                        display: none;
+                    }
+
+                    button {
+                        width: 100%;
+                    }
+
+                    &[data-state='empty'] {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        p {
+            text-align: center;
+        }
+
+        main {
+            display: none;
+        }
+    }
+
+    &[data-state='active'] {
+        align-items: stretch;
+        justify-content: flex-start;
+
+        & > header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+
+            nav {
+                background: Canvas;
+                display: flex;
+                font-size: clamp(0.75em, 3.5dvw, 1em);
+                justify-content: center;
+                width: 100%;
+                padding: 0.5em;
+
+                h1 {
+                    display: none;
+                }
+
+                fieldset {
+                    display: flex;
+                    flex: 0 1 auto;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    text-wrap: nowrap;
+                    gap: 0.25em;
+
+                    label {
+                        flex: 1;
+                    }
+
+                    button {
+                        display: unset;
+                    }
+
+                    &:not(:has(> legend)) {
+                        border: none;
+                    }
+
+                    &:has(fieldset) {
+                        column-gap: 1em;
+                    }
+
+                    &:has(> [type='color']) {
+                        padding: 0 0.25em 0.25em 0.25em;
+
+                        [type='color'] {
+                            height: 100%;
+                            width: 100%;
+
+                            &:disabled {
+                                opacity: 0.5;
+                            }
+                        }
+                    }
+
+                    &:disabled,
+                    & :disabled {
+                        opacity: 0.5;
+                    }
+                }
+            }
+        }
+
+        p {
+            display: none;
+        }
+
+        main {
+            align-items: center;
+            display: flex;
+            flex: 1 1 auto;
+            justify-content: center;
+            padding: 1.5em;
+            min-height: 0;
+
+            #canvas-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                max-width: 100%;
+                max-height: calc(100dvh - 14em);
+
+                canvas {
+                    max-width: 100%;
+                    max-height: calc(100dvh - 14em);
+                    width: auto;
+                    height: auto;
+                    border: 1px solid CanvasText;
+                    display: block;
+                    cursor: grab;
+                    touch-action: none;
+
+                    &:active {
+                        cursor: grabbing;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.res-inputs,
+.ratio-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.15em 0.35em;
+}
+
+.res-inputs input[type='number'],
+.ratio-inputs input[type='number'],
+#border-size {
+    width: 4.5em;
+    padding: 0.2em 0.3em;
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    font: inherit;
+    text-align: center;
+    user-select: text;
+}
+
+.ratio-inputs input[type='number'] {
+    width: 3.2em;
+}
+
+overlay {
+    background: rgba(0, 0, 0, 0.5);
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    width: 100%;
+    z-index: 4;
+}
+
+tooltip {
+    background: CanvasText;
+    color: Canvas;
+    display: block;
+    font-size: 0.75em;
+    padding: 0.25em 0.5em;
+    pointer-events: none;
+    position: fixed;
+    text-wrap: nowrap;
+    z-index: 5;
+    transform: translate(-50%, -100%);
+}
